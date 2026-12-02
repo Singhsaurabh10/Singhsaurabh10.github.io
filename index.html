@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saurabh Singh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a data person's portfolio, read by hiring managers and founders
+   IDEA an analyst's results sheet: each launch as a ruled row, before and after
+   PICTURE a large before/after dumbbell table of shipped metrics on one 0-100% scale
+   COLOUR stone ground, black ink, brick accent for "after", white panels; night #171513
+   TYPE Schibsted Grotesk 800 for titles, 400/500 for text
+   LAYOUT laptop: title across the top, results sheet full width beneath; phone: stacked rows */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#111,#eeeae4);--mute:light-dark(#57534d,#a8a29a);--panel:light-dark(#fff,#211e1b);--line:light-dark(#cfcac2,#3a3530);--brick:light-dark(#c8371e,#ef6a4f);--soft:light-dark(#d9d4cc,#2c2824)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:12px max(5vw,16px)}
+.logo{font-weight:800;font-size:18px;text-decoration:none;letter-spacing:-.01em}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px}
+.links a{text-decoration:none;color:var(--mute);font-weight:500;padding:6px 0}
+.links a:hover{color:var(--ink)}
+h1,h2,h3{line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800;max-width:20ch}
+h2{font-size:clamp(28px,3.4vw,38px);font-weight:800;margin-bottom:10px}
+h3{font-size:20px;font-weight:700}
+.lede{font-size:17px;max-width:62ch;color:var(--mute);margin:16px 0 0}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.facts div{padding:12px 12px 0 0}
+.facts b{display:block;font-size:clamp(28px,3vw,36px);font-weight:800;line-height:1}
+.facts span{font-size:14px;color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:hover{background:var(--brick);border-color:var(--brick);color:#fff}
+.btn:focus-visible,.links a:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.sheet{margin-top:36px;background:var(--panel);border:1px solid var(--line);padding:20px clamp(14px,2.4vw,28px) 14px}
+.shead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:baseline;margin-bottom:8px}
+.key{display:flex;gap:18px;font-size:14px;color:var(--mute)}
+.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 8.5em;gap:16px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.row .lab{font-size:15px;line-height:1.3}
+.row .lab small{display:block;color:var(--mute);font-size:13px}
+.track{position:relative;height:22px;background:repeating-linear-gradient(90deg,var(--soft) 0 1px,transparent 1px 10%)}
+.bar{position:absolute;top:9px;height:4px;background:var(--brick);transform-origin:left;animation:grow .9s ease-out both}
+.dot{position:absolute;top:4px;width:14px;height:14px;margin-left:-7px;border-radius:50%}
+.b{background:var(--panel);border:2px solid var(--mute)}
+.a{background:var(--brick)}
+.val{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px}
+.val b{font-size:20px}
+.val s{color:var(--mute);text-decoration:none;margin-right:4px}
+.axis{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 8.5em;gap:16px;font-size:13px;color:var(--mute)}
+.axis div{display:flex;justify-content:space-between}
+@keyframes grow{from{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){.bar{animation:none}html{scroll-behavior:auto}}
+.ink{background:var(--ink);color:var(--bg)}
+.ink .lede,.ink .meta{color:color-mix(in srgb,var(--bg) 72%,var(--ink))}
+.grp{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:16px 40px;padding:28px 0;border-top:1px solid color-mix(in srgb,var(--bg) 25%,var(--ink))}
+.grp>h3{font-size:22px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:28px 32px}
+.card h4{margin:0 0 6px;font-size:18px;line-height:1.2}
+.card p{margin:0 0 10px;font-size:15.5px}
+.res{display:inline-block;font-weight:700;color:var(--bg);background:var(--brick);padding:3px 9px;font-size:14px}
+.meta{font-size:14px;margin-top:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tags span{border:1px solid var(--line);background:var(--panel);padding:5px 10px;font-size:14.5px}
+.time{list-style:none;margin:18px 0 0;padding:0;border-left:2px solid var(--ink)}
+.time li{position:relative;padding:0 0 22px 22px}
+.time li::before{content:"";position:absolute;left:-8px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.time li.now::before{background:var(--brick);border-color:var(--brick)}
+.time b{display:block;font-size:17px}
+.time span{color:var(--mute);font-size:14.5px}
+.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:22px}
+.offer{background:var(--panel);border:1px solid var(--line);padding:20px}
+.offer h4{margin:0 0 8px;font-size:18px;line-height:1.2}
+.offer p{margin:0;font-size:15px;color:var(--mute)}
+.offer .proof{margin-top:12px;color:var(--ink);font-weight:500;font-size:14.5px;border-top:1px solid var(--line);padding-top:10px}
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.clist{display:grid;gap:10px;font-size:17px}
+.clist a{font-weight:700;overflow-wrap:anywhere}
+.clist span{color:color-mix(in srgb,var(--bg) 72%,var(--ink));font-size:14px;display:block}
+footer{font-size:14px;color:var(--mute);padding:18px max(5vw,16px)}
+@media(max-width:860px){.top,.two,.contact{grid-template-columns:minmax(0,1fr)}.grp{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row,.axis{grid-template-columns:minmax(0,1fr) 7.5em;gap:6px 12px}.row .lab{grid-column:1/-1}.axis>span{display:none}.facts b{font-size:26px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="logo" href="#top">Saurabh Singh</a>
+<div class="links"><a href="#results">Results</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#services">Services</a><a href="#contact">Contact</a></div>
+</div></nav>
+
+<header class="band" id="top"><div class="wrap">
+<div class="top">
+<div>
+<h1>Recommendation, search and delivery systems, shipped to production</h1>
+<p class="lede">I'm a business analyst in the central Data Science &amp; Analytics team at a B2B agri-commerce platform serving rural retailers across India. I build the ranking, recommendation and prediction systems behind the app, and the data layer behind supply and warehouse operations.</p>
+<div class="btns"><a class="btn main" href="#work">See the work</a><a class="btn" href="#contact">Get in touch</a></div>
+</div>
+<div class="facts">
+<div><b>8</b><span>data products live in production</span></div>
+<div><b>~39M</b><span>user interactions modelled</span></div>
+<div><b>~2 Cr</b><span>delivery estimates served a day</span></div>
+</div>
+</div>
+
+<section class="sheet" id="results" aria-label="Results before and after each launch">
+<div class="shead"><h3>What changed after each launch</h3>
+<div class="key"><span><i class="b" style="border:2px solid currentColor"></i>Before</span><span><i class="a" style="background:var(--brick)"></i>After</span></div></div>
+<div id="rows"></div>
+<div class="axis"><span></span><div><span>0%</span><span>50%</span><span>100%</span></div><span></span></div>
+</section>
+</div></header>
+
+<section class="band ink" id="work"><div class="wrap">
+<h2>Selected work</h2>
+<p class="lede">Each project started with a simple baseline, shipped, and was measured on a business number before it got more complex.</p>
+<div id="groups" style="margin-top:24px"></div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap two">
+<div>
+<h2>Skills</h2>
+<h3 style="margin-top:18px">Methods</h3>
+<div class="tags"><span>Recommender systems</span><span>Item-based collaborative filtering</span><span>Association rules</span><span>Ranking &amp; re-ranking</span><span>Time series</span><span>Regression &amp; classification</span><span>Feature engineering</span><span>A/B testing</span><span>Probability &amp; statistics</span><span>LLM classification</span></div>
+<h3 style="margin-top:22px">Tools</h3>
+<div class="tags"><span>Python</span><span>pandas</span><span>NumPy</span><span>scikit-learn</span><span>SQL</span><span>AWS S3</span><span>AWS RDS</span><span>AWS Lambda</span><span>Elasticsearch</span><span>Google Gemini</span><span>Tableau</span><span>Power BI</span><span>Superset</span><span>Metabase</span><span>Zoho Analytics</span><span>Mixpanel</span><span>Excel</span><span>Jupyter</span></div>
+</div>
+<div>
+<h2>Background</h2>
+<ul class="time">
+<li><b>IIT (BHU) Varanasi</b><span>B.Tech, Civil Engineering · CGPA 8.01 · 2017 – 2021</span></li>
+<li><b>UPSC Civil Services preparation</b><span>Delhi · 2022 – 2024</span></li>
+<li class="now"><b>B2B agri-commerce platform, Gurugram</b><span>Business Analyst, central Data Science &amp; Analytics team · March 2025 – present</span></li>
+</ul>
+<p style="color:var(--mute);margin:0">I work across product, supply and business teams, so most of my projects go from SQL and modelling all the way to a live pipeline and a dashboard someone uses daily.</p>
+</div>
+</div></section>
+
+<section class="band" id="services" style="padding-top:0"><div class="wrap">
+<h2>Open to freelance projects</h2>
+<p class="lede">Fixed-scope work for e-commerce, D2C and B2B teams who want results like the ones above without hiring a full data team.</p>
+<div class="offers" id="offers"></div>
+</div></section>
+
+<section class="band ink" id="contact"><div class="wrap contact">
+<div>
+<h2>Let's talk</h2>
+<p class="lede">Hiring for data science or analytics, or need a recommender, search fix or dashboard built? Send me a note.</p>
+</div>
+<div class="clist">
+<div><span>Email</span><a href="mailto:saurabh.krsingh.civ17@iitbhu.ac.in">saurabh.krsingh.civ17@iitbhu.ac.in</a></div>
+<div><span>LinkedIn</span><a href="https://www.linkedin.com/in/singhsaurabh1998">linkedin.com/in/singhsaurabh1998</a></div>
+<div><span>Based in</span><b>Gurugram, India</b></div>
+</div>
+</div></section>
+<footer><div class="wrap">© 2026 Saurabh Singh</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R=[
+["Click-through into recommendation sections","Similar Products + You May Like",7.5,18],
+["Products also found via recommendations","Share of all products viewed",23,44],
+["“You May Like” click-through rate","Popularity → rules → item CF",1,7],
+["“You May Like” user conversion","Even as more users came in",4.5,10],
+["Similar Products click-through rate","Re-ranked by margin per user",7,12],
+["Homepage share of product views","Personalised sections added",16,23],
+["First delivery attempt by promised date","Delivery-date prediction engine",60,85],
+["Searches with no results","Lower is better",18,12]
+];
+document.getElementById('rows').innerHTML=R.map(([l,s,b,a])=>{
+const lo=Math.min(b,a),hi=Math.max(b,a);
+const fb=b===4.5?'4–5':b, fa=a;
+return `<div class="row"><div class="lab">${esc(l)}<small>${esc(s)}</small></div>
+<div class="track" role="img" aria-label="${esc(l)}: from about ${fb}% to about ${fa}%"><div class="bar" style="left:${lo}%;width:${hi-lo}%;${a<b?'transform-origin:right':''}"></div><span class="dot b" style="left:${b}%"></span><span class="dot a" style="left:${a}%"></span></div>
+<div class="val"><s>~${fb}%</s>→ <b>~${fa}%</b></div></div>`}).join('');
+
+const G=[
+["Recommendations",[
+["“You May Like” recommender","Built in three stages: popularity first, then association rules, then state-level item-based collaborative filtering on ~39M user interactions.","CTR ~1% → ~7%","Attributed GMV from the section rose about 6×; user-level conversion roughly doubled."],
+["Similar Products re-ranking","Moved ranking within each subcategory from district-level popularity to expected margin contribution per user (Rupee Contribution per User).","CTR ~7% → ~12%","Ranks by what earns, not only what's popular."]]],
+["Search",[
+["Popularity-aware search ranking","Added a popularity score (views, add-to-carts, orders, seasonality, recency) on top of Elasticsearch relevance.","Zero-result searches ~18% → ~12%",""],
+["Banned-product alternatives","Updated search synonyms so searches for banned products return approved products with the same ingredient.","Compliant results, no dead ends",""]]],
+["App data products",[
+["Homepage, end to end","Kept district-level sections (Top Selling, Top Searched, Popular) and added personalised Price Dropped, Back in Stock and Recently Viewed sections.","Product-view share ~16% → ~23%","Personalised sections drive ~6–7% of daily GMV; the homepage up to ~17%."],
+["Price Drop section","In a B2B cost-plus model, surfaces price-dropped products to each retailer, personalised by purchases, browsing and preferred subcategories.","~12% CTR",""],
+["Brand page and Shop by Brand","Built the Brand page, the Shop by Brand section and Best Prices for Today for brand campaigns and volume discounts.","~20% user-level CTR","~8–9% of daily GMV."],
+["Subcategory page","Ranking, pipeline and incremental updates, built end to end.","~10% of daily GMV",""]]],
+["Supply & operations",[
+["Delivery date prediction","Engine using courier route data from the Delhivery and Clickpost APIs to promise realistic post-dispatch delivery dates.","On-time first attempts ~60% → ~85%","Serves ~2 Cr delivery estimates a day."],
+["Warehouse cost and valuation","Real-time cost-price calculation for every SKU on AWS Lambda, plus an inventory valuation table covering stock quality, ageing, expiry and sellability.","Every SKU, in real time",""],
+["Supply data layer","Designed Seller Master, Seller Performance, Seller-SKU Depth and Seller Purchase tables powering the supply KPI dashboard.","5,200+ sellers tracked","Activation funnel, cohort retention and churn."]]],
+["AI & LLMs",[
+["AI call-quality analysis","Transcribed Inside Sales cold calls with Google Gemini and used an LLM to classify retailer type, objections, agent handling and onboarding progress.","Base for a live AI cold-calling bot",""]]]
+];
+document.getElementById('groups').innerHTML=G.map(([g,cs])=>`<div class="grp"><h3>${esc(g)}</h3><div class="cards">${cs.map(([t,d,r,m])=>`<div class="card"><h4>${esc(t)}</h4><p>${esc(d)}</p><span class="res">${esc(r)}</span>${m?`<div class="meta">${esc(m)}</div>`:''}</div>`).join('')}</div></div>`).join('');
+
+const O=[
+["Recommendation sprint","A product-page recommender for your store or app, from a popularity baseline to collaborative filtering, with an A/B test.","Proof: You May Like CTR ~1% → ~7%"],
+["On-site search fix","Search audit, synonyms and popularity re-ranking, plus a dashboard of searches that don't convert.","Proof: zero-result searches ~18% → ~12%"],
+["Delivery and returns analytics","Delivery-date promises, COD return-risk scoring and courier performance dashboards from your shipping data.","Proof: on-time first attempts ~60% → ~85%"],
+["KPI dashboards","Funnels, cohort retention and churn in Metabase, Superset or Power BI, on a clean data layer.","Proof: KPI dashboard for 5,200+ sellers"]
+];
+document.getElementById('offers').innerHTML=O.map(([t,d,p])=>`<div class="offer"><h4>${esc(t)}</h4><p>${esc(d)}</p><div class="proof">${esc(p)}</div></div>`).join('');
+}
+</script>
+<script data-goatcounter="https://saurabhsingh.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
