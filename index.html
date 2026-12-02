@@ -143,6 +143,24 @@ summary{cursor:pointer;font-weight:700;font-size:17px;padding:12px 0;min-height:
 details p{margin:0 0 14px;color:var(--mute)}
 @media(max-width:860px){.about,.faq{grid-template-columns:minmax(0,1fr)}.portrait{position:static;max-width:220px}.steps{grid-template-columns:minmax(0,1fr);row-gap:20px}}
 @media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}.creds b{font-size:22px}}
+.lead{background:var(--panel);color:var(--ink);padding:clamp(18px,2.6vw,28px);border:1px solid rgba(0,0,0,.08)}
+.lead h3{font-size:22px}
+.fnote{margin:6px 0 16px;color:var(--mute);font-size:15px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.lead label{display:grid;gap:5px;font-size:14px;font-weight:700}
+.lead label em{font-weight:400;font-style:normal;color:var(--mute)}
+.lead .full{grid-column:1/-1}
+.lead input,.lead select,.lead textarea{font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:10px 12px;min-height:44px;width:100%;border-radius:0}
+.lead textarea{resize:vertical}
+.lead input:focus-visible,.lead select:focus-visible,.lead textarea:focus-visible{outline:3px solid var(--brick);outline-offset:1px}
+.lead .bad{border-color:var(--brick)}
+.lead .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lead .btn{margin-top:16px;width:100%;justify-content:center;border-color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.lead .btn:disabled{opacity:.6;cursor:wait}
+.fmsg{margin:10px 0 0;font-size:15px;min-height:1.4em}
+.fmsg.ok{color:#1f7a45;font-weight:700}
+.fmsg.err{color:var(--brick);font-weight:700}
+@media(max-width:600px){.fgrid{grid-template-columns:minmax(0,1fr)}}
 footer{font-size:14px;color:var(--mute);padding:18px max(5vw,16px)}
 @media(max-width:860px){.top,.two,.contact{grid-template-columns:minmax(0,1fr)}.grp{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.row,.axis{grid-template-columns:minmax(0,1fr) 7.5em;gap:6px 12px}.row .lab{grid-column:1/-1}.axis>span{display:none}.facts b{font-size:26px}}
@@ -221,11 +239,22 @@ footer{font-size:14px;color:var(--mute);padding:18px max(5vw,16px)}
 <div class="btns"><a class="btn wa" href="https://wa.me/919660740823?text=Hi%20Saurabh%2C%20I%27d%20like%20the%20free%20search%20%26%20recommendation%20audit%20for%20my%20store%3A%20" data-goatcounter-click="whatsapp-audit" data-goatcounter-title="WhatsApp: free audit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.6 4.2 3.7 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg>Request on WhatsApp</a><a class="btn li" href="https://www.linkedin.com/in/singhsaurabh1998" data-goatcounter-click="linkedin-audit" data-goatcounter-title="LinkedIn: audit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>Message on LinkedIn</a><a class="btn" href="mailto:sksingh9298@gmail.com?subject=Free%20audit%20request" data-goatcounter-click="email-audit" data-goatcounter-title="Email: free audit">Request by email</a></div>
 <p style="font-size:14px;margin:14px 0 0;color:rgba(255,255,255,.85)">WhatsApp +91 96607 40823 · sksingh9298@gmail.com</p>
 </div>
-<ol>
-<li><div><b>Send your link</b><span>Your website, Shopify store or app listing, plus what you sell.</span></div></li>
-<li><div><b>I review it</b><span>Search results, empty searches, "you may like" sections, product page layout and ranking.</span></div></li>
-<li><div><b>You get 5 fixes in 48 hours</b><span>Each with what to change, why, and the metric it should move.</span></div></li>
-</ol>
+<form class="lead" id="lead" novalidate>
+<h3>Request your free audit</h3>
+<p class="fnote">Send your link, I review your search and recommendations, and you get 5 fixes in 48 hours.</p>
+<div class="fgrid">
+<label for="f-name">Name<input id="f-name" name="name" autocomplete="name" required></label>
+<label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+<label for="f-phone">WhatsApp <em>(optional)</em><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
+<label for="f-site">Website or app link<input id="f-site" name="website" type="url" placeholder="https://" required></label>
+<label for="f-need" class="full">What do you need?<select id="f-need" name="need">
+<option>Free search &amp; recommendation audit</option><option>Product recommendations</option><option>On-site search</option><option>Delivery or returns analytics</option><option>KPI dashboards</option><option>Something else</option></select></label>
+<label for="f-msg" class="full">Anything I should know? <em>(optional)</em><textarea id="f-msg" name="message" rows="3"></textarea></label>
+<label class="hp" aria-hidden="true">Company site<input name="company_site" tabindex="-1" autocomplete="off"></label>
+</div>
+<button class="btn main" id="f-btn" type="submit">Send request</button>
+<p class="fmsg" id="f-msg-out" role="status"></p>
+</form>
 </div></section>
 
 <section class="band" id="services"><div class="wrap">
@@ -327,6 +356,29 @@ const O=[
 ["KPI dashboards","Funnels, cohort retention and churn in Metabase, Superset or Power BI, on a clean data layer.","Proof: KPI dashboard for 5,200+ sellers"]
 ];
 document.getElementById('offers').innerHTML=O.map(([t,d,p])=>`<div class="offer"><h4>${esc(t)}</h4><p>${esc(d)}</p><div class="proof">${esc(p)}</div></div>`).join('');
+}
+
+{
+const ENDPOINT='https://script.google.com/macros/s/AKfycbx9vrN7jnfK9sERUdlpciqMp2XiLAn4wYm-djII8wKB78YlhmDbas9Rw7qlE4yep8rpGw/exec';
+const f=document.getElementById('lead'),out=document.getElementById('f-msg-out'),btn=document.getElementById('f-btn');
+const qs=new URLSearchParams(location.search);
+let ref=qs.get('ref')||qs.get('utm_source')||'';
+if(!ref&&document.referrer){try{ref=new URL(document.referrer).hostname}catch(e){}}
+f.addEventListener('submit',async ev=>{
+ev.preventDefault();out.className='fmsg';out.textContent='';
+let bad=false;
+for(const el of f.querySelectorAll('[required]')){const v=el.value.trim();const ok=v&&(el.type!=='email'||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v));el.classList.toggle('bad',!ok);if(!ok)bad=true}
+if(bad){out.className='fmsg err';out.textContent='Please fill in your name, a valid email and your website link.';return}
+if(!ENDPOINT){out.className='fmsg err';out.textContent='The form is being set up. Please use WhatsApp or email for now.';return}
+const d=new URLSearchParams(new FormData(f));d.append('ref',ref);d.append('page',location.href);
+btn.disabled=true;btn.textContent='Sending…';
+try{
+await fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:d});
+f.reset();out.className='fmsg ok';out.textContent='Thanks! I\'ll get back to you within 24 hours.';
+try{window.goatcounter&&window.goatcounter.count({path:'lead-form-submit',title:'Lead form submitted',event:true})}catch(e){}
+}catch(e){out.className='fmsg err';out.textContent='Something went wrong. Please message me on WhatsApp instead.'}
+btn.disabled=false;btn.textContent='Send request';
+});
 }
 </script>
 <script data-goatcounter="https://saurabhsingh.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
