@@ -90,6 +90,25 @@ h3{font-size:20px;font-weight:700}
 .clist{display:grid;gap:10px;font-size:17px}
 .clist a{font-weight:700;overflow-wrap:anywhere}
 .clist span{color:color-mix(in srgb,var(--bg) 72%,var(--ink));font-size:14px;display:block}
+.wa{background:#1f9d55;border-color:#1f9d55;color:#fff}
+.wa:hover{background:#17803f;border-color:#17803f}
+.wa svg{width:20px;height:20px;margin-right:8px;fill:currentColor;flex:none}
+.audit{background:var(--brick);color:#fff}
+.audit .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 56px;align-items:center}
+.audit h2{color:#fff}
+.audit .lede{color:rgba(255,255,255,.88)}
+.audit ol{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:n}
+.audit li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;background:rgba(0,0,0,.16);padding:14px 16px;counter-increment:n}
+.audit li::before{content:counter(n);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;color:#a42b15;font-weight:800}
+.audit li b{display:block}
+.audit li span{font-size:15px;color:rgba(255,255,255,.88)}
+.audit .btn{border-color:#fff;color:#fff}
+.audit .btn:hover{background:#fff;color:#a42b15;border-color:#fff}
+.audit .btn.wa{background:#1f9d55;border-color:#1f9d55}
+.fab{position:fixed;right:16px;bottom:16px;z-index:9;width:56px;height:56px;border-radius:50%;background:#1f9d55;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.fab svg{width:28px;height:28px;fill:#fff}
+.fab:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
+@media(max-width:860px){.audit .wrap{grid-template-columns:minmax(0,1fr)}}
 footer{font-size:14px;color:var(--mute);padding:18px max(5vw,16px)}
 @media(max-width:860px){.top,.two,.contact{grid-template-columns:minmax(0,1fr)}.grp{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.row,.axis{grid-template-columns:minmax(0,1fr) 7.5em;gap:6px 12px}.row .lab{grid-column:1/-1}.axis>span{display:none}.facts b{font-size:26px}}
@@ -98,7 +117,7 @@ footer{font-size:14px;color:var(--mute);padding:18px max(5vw,16px)}
 <body>
 <nav><div class="wrap">
 <a class="logo" href="#top">Saurabh Singh</a>
-<div class="links"><a href="#results">Results</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#services">Services</a><a href="#contact">Contact</a></div>
+<div class="links"><a href="#results">Results</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#audit">Free audit</a><a href="#services">Services</a><a href="#contact">Contact</a></div>
 </div></nav>
 
 <header class="band" id="top"><div class="wrap">
@@ -106,7 +125,7 @@ footer{font-size:14px;color:var(--mute);padding:18px max(5vw,16px)}
 <div>
 <h1>Recommendation, search and delivery systems, shipped to production</h1>
 <p class="lede">I'm a business analyst in the central Data Science &amp; Analytics team at a B2B agri-commerce platform serving rural retailers across India. I build the ranking, recommendation and prediction systems behind the app, and the data layer behind supply and warehouse operations.</p>
-<div class="btns"><a class="btn main" href="#work">See the work</a><a class="btn" href="#contact">Get in touch</a></div>
+<div class="btns"><a class="btn main" href="#work">See the work</a><a class="btn wa" href="https://wa.me/919660740823?text=Hi%20Saurabh%2C%20I%20saw%20your%20portfolio%20and%20want%20to%20talk%20about%20a%20data%20project." data-goatcounter-click="whatsapp-hero" data-goatcounter-title="WhatsApp: hero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.6 4.2 3.7 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg>WhatsApp me</a><a class="btn" href="#audit" data-goatcounter-click="audit-hero" data-goatcounter-title="Free audit: hero">Get a free audit</a></div>
 </div>
 <div class="facts">
 <div><b>8</b><span>data products live in production</span></div>
@@ -148,7 +167,21 @@ footer{font-size:14px;color:var(--mute);padding:18px max(5vw,16px)}
 </div>
 </div></section>
 
-<section class="band" id="services" style="padding-top:0"><div class="wrap">
+<section class="band audit" id="audit"><div class="wrap">
+<div>
+<h2>Free search &amp; recommendation audit for your store</h2>
+<p class="lede">Send me your store or app link. Within 48 hours I'll send you 5 specific fixes to your search, product recommendations and product pages that should lift clicks and orders. No charge, no obligation.</p>
+<div class="btns"><a class="btn wa" href="https://wa.me/919660740823?text=Hi%20Saurabh%2C%20I%27d%20like%20the%20free%20search%20%26%20recommendation%20audit%20for%20my%20store%3A%20" data-goatcounter-click="whatsapp-audit" data-goatcounter-title="WhatsApp: free audit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.6 4.2 3.7 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg>Request on WhatsApp</a><a class="btn" href="mailto:saurabh.krsingh.civ17@iitbhu.ac.in?subject=Free%20audit%20request" data-goatcounter-click="email-audit" data-goatcounter-title="Email: free audit">Request by email</a></div>
+<p style="font-size:14px;margin:14px 0 0;color:rgba(255,255,255,.85)">WhatsApp +91 96607 40823 · saurabh.krsingh.civ17@iitbhu.ac.in</p>
+</div>
+<ol>
+<li><div><b>Send your link</b><span>Your website, Shopify store or app listing, plus what you sell.</span></div></li>
+<li><div><b>I review it</b><span>Search results, empty searches, "you may like" sections, product page layout and ranking.</span></div></li>
+<li><div><b>You get 5 fixes in 48 hours</b><span>Each with what to change, why, and the metric it should move.</span></div></li>
+</ol>
+</div></section>
+
+<section class="band" id="services"><div class="wrap">
 <h2>Open to freelance projects</h2>
 <p class="lede">Fixed-scope work for e-commerce, D2C and B2B teams who want results like the ones above without hiring a full data team.</p>
 <div class="offers" id="offers"></div>
@@ -161,10 +194,12 @@ footer{font-size:14px;color:var(--mute);padding:18px max(5vw,16px)}
 </div>
 <div class="clist">
 <div><span>Email</span><a href="mailto:saurabh.krsingh.civ17@iitbhu.ac.in">saurabh.krsingh.civ17@iitbhu.ac.in</a></div>
+<div><span>WhatsApp</span><a href="https://wa.me/919660740823?text=Hi%20Saurabh%2C%20I%20saw%20your%20portfolio%20and%20want%20to%20talk%20about%20a%20data%20project." data-goatcounter-click="whatsapp-contact" data-goatcounter-title="WhatsApp: contact">+91 96607 40823</a></div>
 <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/singhsaurabh1998">linkedin.com/in/singhsaurabh1998</a></div>
 <div><span>Based in</span><b>Gurugram, India</b></div>
 </div>
 </div></section>
+<a class="fab" href="https://wa.me/919660740823?text=Hi%20Saurabh%2C%20I%20saw%20your%20portfolio%20and%20want%20to%20talk%20about%20a%20data%20project." aria-label="Chat on WhatsApp" data-goatcounter-click="whatsapp-float" data-goatcounter-title="WhatsApp: floating button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.6 4.2 3.7 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg></a>
 <footer><div class="wrap">© 2026 Saurabh Singh</div></footer>
 
 <script>
